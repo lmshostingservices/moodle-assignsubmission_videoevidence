@@ -39,9 +39,9 @@ class manager {
     /** File area for generated evidence packs. */
     public const AREA_EVIDENCE = 'evidence';
     /** Video table. */
-    public const TABLE = 'assignsubmission_videoevid';
+    public const TABLE = 'assignsubmission_videoevidence';
     /** View tracking table. */
-    public const TABLE_VIEWS = 'assignsubmission_videoev_vw';
+    public const TABLE_VIEWS = 'assignsubmission_videoevidence_vw';
 
     /** Uploaded, waiting for a pass and a full viewing. */
     public const STATUS_PENDING = 'pending';

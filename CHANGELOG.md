@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.3 - 2026-12-07
+- Code-quality release: passes Moodle's plugin checks (coding style, documentation comments, stylesheet). No changes to features or settings.
+- The plugin's two database tables are renamed to start with the full plugin name, as Moodle's plugin checks require (`assignsubmission_videoevidence` and `assignsubmission_videoevidence_vw`). The upgrade renames them in place; no data is changed or lost.
+
 ## 1.1.2 (2026-10-20)
 - Add the owner-approved 50-credit one-time LMS Labs unlock and verified Marketplace purchase recognition.
 - Site administrators review the live price before confirming; uncertain purchases cannot be repeated.

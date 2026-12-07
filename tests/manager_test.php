@@ -18,6 +18,7 @@ namespace assignsubmission_videoevidence;
 
 use assignsubmission_videoevidence\local\manager;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(manager::class)]
 /**
  * Unit tests for the viewing-coverage maths.
  *
@@ -26,7 +27,6 @@ use assignsubmission_videoevidence\local\manager;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \assignsubmission_videoevidence\local\manager
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(manager::class)]
 final class manager_test extends \basic_testcase {
     /**
      * Overlapping, touching and out-of-order ranges merge into one.

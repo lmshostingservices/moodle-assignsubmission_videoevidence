@@ -114,8 +114,12 @@ class assign_submission_videoevidence extends assign_submission_plugin {
      */
     public function get_form_elements($submission, MoodleQuickForm $mform, stdClass $data) {
         if (!\assignsubmission_videoevidence\local\unlock::active()) {
-            $mform->addElement('static', 'videoevidence_locked', '',
-                \assignsubmission_videoevidence\local\unlock::locked_notice(false));
+            $mform->addElement(
+                'static',
+                'videoevidence_locked',
+                '',
+                \assignsubmission_videoevidence\local\unlock::locked_notice(false)
+            );
             return true;
         }
         $options = $this->get_file_options();

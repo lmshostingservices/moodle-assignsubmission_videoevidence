@@ -1,6 +1,10 @@
 # Video evidence (assignsubmission_videoevidence)
 
+## Summary
+
 An assignment submission type for practical/observation tasks. Students upload a video. The assessor watches the **original video** in a tracked player and grades it. Once the video has been both **watched** and **graded as a pass**, the plugin replaces it with a compact **evidence pack** and deletes the video file.
+
+## Description
 
 The evidence pack is:
 

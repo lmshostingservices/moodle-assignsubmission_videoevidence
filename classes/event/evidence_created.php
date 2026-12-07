@@ -30,7 +30,7 @@ class evidence_created extends \core\event\base {
     protected function init() {
         $this->data['crud'] = 'd';
         $this->data['edulevel'] = self::LEVEL_OTHER;
-        $this->data['objecttable'] = 'assignsubmission_videoevid';
+        $this->data['objecttable'] = 'assignsubmission_videoevidence';
     }
 
     /**
@@ -80,7 +80,7 @@ class evidence_created extends \core\event\base {
      * @return array
      */
     public static function get_objectid_mapping() {
-        return ['db' => 'assignsubmission_videoevid', 'restore' => \core\event\base::NOT_MAPPED];
+        return ['db' => 'assignsubmission_videoevidence', 'restore' => \core\event\base::NOT_MAPPED];
     }
 
     /**

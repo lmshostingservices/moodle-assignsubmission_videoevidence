@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<XMLDB PATH="mod/assign/submission/videoevidence/db" VERSION="20261020" COMMENT="XMLDB file for assignsubmission_videoevidence"
+<XMLDB PATH="mod/assign/submission/videoevidence/db" VERSION="20261207" COMMENT="XMLDB file for assignsubmission_videoevidence"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:noNamespaceSchemaLocation="../../../../../lib/xmldb/xmldb.xsd"
 >
   <TABLES>
-    <TABLE NAME="assignsubmission_videoevid" COMMENT="One row per uploaded video: lifecycle from upload to evidence pack and deletion">
+    <TABLE NAME="assignsubmission_videoevidence" COMMENT="One row per uploaded video: lifecycle from upload to evidence pack and deletion">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="assignment" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
@@ -43,7 +43,7 @@
         <INDEX NAME="pathnamehash" UNIQUE="false" FIELDS="pathnamehash"/>
       </INDEXES>
     </TABLE>
-    <TABLE NAME="assignsubmission_videoev_vw" COMMENT="Which parts of each video each assessor has actually watched">
+    <TABLE NAME="assignsubmission_videoevidence_vw" COMMENT="Which parts of each video each assessor has actually watched">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="videoid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
@@ -55,7 +55,7 @@
       </FIELDS>
       <KEYS>
         <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
-        <KEY NAME="videoid" TYPE="foreign" FIELDS="videoid" REFTABLE="assignsubmission_videoevid" REFFIELDS="id"/>
+        <KEY NAME="videoid" TYPE="foreign" FIELDS="videoid" REFTABLE="assignsubmission_videoevidence" REFFIELDS="id"/>
         <KEY NAME="userid" TYPE="foreign" FIELDS="userid" REFTABLE="user" REFFIELDS="id"/>
       </KEYS>
       <INDEXES>

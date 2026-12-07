@@ -54,8 +54,8 @@ class backup_assignsubmission_videoevidence_subplugin extends backup_subplugin {
             'SELECT id, id AS submission FROM {assign_submission} WHERE id = ?',
             [backup::VAR_PARENTID]
         );
-        $video->set_source_table('assignsubmission_videoevid', ['submission' => backup::VAR_PARENTID], 'id ASC');
-        $view->set_source_table('assignsubmission_videoev_vw', ['videoid' => backup::VAR_PARENTID], 'id ASC');
+        $video->set_source_table('assignsubmission_videoevidence', ['submission' => backup::VAR_PARENTID], 'id ASC');
+        $view->set_source_table('assignsubmission_videoevidence_vw', ['videoid' => backup::VAR_PARENTID], 'id ASC');
 
         $video->annotate_ids('user', 'uploadedby');
         $video->annotate_ids('user', 'graderid');

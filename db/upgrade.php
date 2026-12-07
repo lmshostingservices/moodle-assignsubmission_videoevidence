@@ -29,12 +29,30 @@
  * @return bool
  */
 function xmldb_assignsubmission_videoevidence_upgrade($oldversion) {
+    global $DB;
+    $dbman = $DB->get_manager();
+
     if ($oldversion < 2026102001) {
         // Default safety period: keep passed videos for 30 days before deletion.
         if ((int)get_config('assignsubmission_videoevidence', 'delaydays') === 0) {
             set_config('delaydays', 30, 'assignsubmission_videoevidence');
         }
         upgrade_plugin_savepoint(true, 2026102001, 'assignsubmission', 'videoevidence');
+    }
+
+    if ($oldversion < 2026120700) {
+        // Rename the tables so they start with the full plugin name, as Moodle requires.
+        $renames = [
+            'assignsubmission_videoevid' => 'assignsubmission_videoevidence',
+            'assignsubmission_videoev_vw' => 'assignsubmission_videoevidence_vw',
+        ];
+        foreach ($renames as $oldname => $newname) {
+            $table = new xmldb_table($oldname);
+            if ($dbman->table_exists($table) && !$dbman->table_exists($newname)) {
+                $dbman->rename_table($table, $newname);
+            }
+        }
+        upgrade_plugin_savepoint(true, 2026120700, 'assignsubmission', 'videoevidence');
     }
     return true;
 }

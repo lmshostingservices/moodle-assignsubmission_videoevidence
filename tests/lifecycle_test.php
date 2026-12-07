@@ -25,6 +25,9 @@ defined('MOODLE_INTERNAL') || die();
 global $CFG;
 require_once($CFG->dirroot . '/mod/assign/locallib.php');
 
+#[\PHPUnit\Framework\Attributes\CoversClass(manager::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(processor::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(record_view::class)]
 /**
  * Full lifecycle: upload, tracked viewing, pass, safety period, evidence pack, deletion.
  *
@@ -41,9 +44,6 @@ require_once($CFG->dirroot . '/mod/assign/locallib.php');
  * @covers     \assignsubmission_videoevidence\external\record_view
  * @covers     \assign_submission_videoevidence
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(manager::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(processor::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(record_view::class)]
 final class lifecycle_test extends \advanced_testcase {
     /** @var \stdClass */
     protected $course;

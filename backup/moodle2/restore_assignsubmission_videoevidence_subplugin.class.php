@@ -81,8 +81,8 @@ class restore_assignsubmission_videoevidence_subplugin extends restore_subplugin
         if ($data->status === 'queued' || $data->status === 'processing') {
             $data->status = 'pending';
         }
-        $newid = $DB->insert_record('assignsubmission_videoevid', $data);
-        $this->set_mapping('assignsubmission_videoevid', $oldid, $newid);
+        $newid = $DB->insert_record('assignsubmission_videoevidence', $data);
+        $this->set_mapping('assignsubmission_videoevidence', $oldid, $newid);
     }
 
     /**
@@ -93,11 +93,11 @@ class restore_assignsubmission_videoevidence_subplugin extends restore_subplugin
     public function process_assignsubmission_videoevidence_view($data) {
         global $DB;
         $data = (object)$data;
-        $data->videoid = $this->get_mappingid('assignsubmission_videoevid', $data->videoid);
+        $data->videoid = $this->get_mappingid('assignsubmission_videoevidence', $data->videoid);
         $data->userid = $this->get_mappingid('user', $data->userid);
         if (!$data->videoid || !$data->userid) {
             return;
         }
-        $DB->insert_record('assignsubmission_videoev_vw', $data);
+        $DB->insert_record('assignsubmission_videoevidence_vw', $data);
     }
 }

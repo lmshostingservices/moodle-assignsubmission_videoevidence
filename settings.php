@@ -28,10 +28,17 @@ $c = 'assignsubmission_videoevidence';
 
 $settings->add(new \assignsubmission_videoevidence\admin\setting_activation("$c/activation"));
 $settings->add(new admin_setting_configtext(
-    "$c/lmslabssiteid", get_string('lmslabssiteid', $c), get_string('lmslabssiteid_desc', $c), '', PARAM_TEXT
+    "$c/lmslabssiteid",
+    get_string('lmslabssiteid', $c),
+    get_string('lmslabssiteid_desc', $c),
+    '',
+    PARAM_TEXT
 ));
 $settings->add(new admin_setting_configpasswordunmask(
-    "$c/lmslabsapikey", get_string('lmslabsapikey', $c), get_string('lmslabsapikey_desc', $c), ''
+    "$c/lmslabsapikey",
+    get_string('lmslabsapikey', $c),
+    get_string('lmslabsapikey_desc', $c),
+    ''
 ));
 
 $settings->add(new admin_setting_configcheckbox(
